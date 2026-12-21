@@ -3,7 +3,7 @@ import './index.css'
 import LoginForm from './Components/LoginForm/LoginForm'
 import UserList from './Components/UsersList/UserList'
 import { Route, Routes } from 'react-router'
-import HomeScreen from './Screens/HomeScreen/HomeScreen'
+import HomeScreen from './screens/HomeScreen/HomeScreen'
 import LoginScreen from './Screens/LoginScreen/LoginScreen'
 import UserDetailScreen from './Screens/UserDetailScreen/UserDetailScreen'
 
