@@ -1,7 +1,9 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { Link } from 'react-router'
+import { UsersContext } from '../../Context/UsersContext'
 
-export default function UserCard({usuario, eliminarUsuarioPorId, toggleSeleccionUsuarioPorId}) {
+export default function UserCard({usuario}) {
+    const {eliminarUsuarioPorId, toggleSeleccionUsuarioPorId} = useContext(UsersContext)
     return (
         <div>
             <h2>{usuario.nombre}</h2>

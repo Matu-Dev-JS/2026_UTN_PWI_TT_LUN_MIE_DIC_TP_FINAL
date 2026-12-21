@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import useUsersList from '../../hooks/useUsersList'
 import UserCard from '../UserCard/UserCard'
 import { validateEmail, validateStringMinLength } from '../../utils/validations'
+import { UsersContext } from '../../Context/UsersContext'
 
 
 /* 
@@ -25,14 +26,12 @@ Si no hay fallos se debe agregar a usuario a la lista de usuarios interna del us
 export default function UserList() {
 
     const {
-        eliminarUsuarioPorId,
-        toggleSeleccionUsuarioPorId,
         eliminarSeleccionados,
         eliminarUsuarios,
         crearUsuario,
         cantidad_seleccionados,
         usuarios
-    } = useUsersList()
+    } = useContext(UsersContext)
 
     const [nuevoUsuario, setNuevoUsuario] = useState({
         nombre: {
@@ -59,8 +58,6 @@ export default function UserList() {
             usuarios_JSX.push(
                 <UserCard
                     usuario={usuario}
-                    eliminarUsuarioPorId={eliminarUsuarioPorId}
-                    toggleSeleccionUsuarioPorId={toggleSeleccionUsuarioPorId}
                     key={usuario.id}
                 />
             )

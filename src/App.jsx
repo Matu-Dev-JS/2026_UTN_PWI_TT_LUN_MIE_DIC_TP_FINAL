@@ -6,6 +6,7 @@ import { Route, Routes } from 'react-router'
 import HomeScreen from './Screens/HomeScreen/HomeScreen'
 import LoginScreen from './Screens/LoginScreen/LoginScreen'
 import UserDetailScreen from './Screens/UserDetailScreen/UserDetailScreen'
+import { UserDetailContextProvider } from './Context/UserDetailContext'
 
 
 export default function App() {
@@ -21,10 +22,19 @@ export default function App() {
         path='/login'
         element={<LoginScreen/>}
       />
-      <Route 
-        path='/users/:user_id'
-        element={<UserDetailScreen/>}
-      />
+      
+
+      <Route element={<UserDetailContextProvider/>}>
+        <Route 
+          path='/users/:user_id'
+          element={<UserDetailScreen/>}
+        />
+        <Route 
+          path='/users/:user_id/history'
+          element={<UserDetailScreen/>}
+        />
+      </Route>
+      
     </Routes>
   )
 }
