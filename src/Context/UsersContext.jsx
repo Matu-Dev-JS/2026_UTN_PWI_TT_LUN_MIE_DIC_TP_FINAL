@@ -12,6 +12,7 @@ export function UsersContextProvider ({children}){
         eliminarSeleccionados,
         eliminarUsuarios,
         crearUsuario,
+        buscarUsuarioPorId,
         cantidad_seleccionados,
         usuarios
     } = useUsersList()
@@ -24,6 +25,7 @@ export function UsersContextProvider ({children}){
         eliminarSeleccionados,
         eliminarUsuarios,
         crearUsuario,
+        buscarUsuarioPorId,
         cantidad_seleccionados,
         usuarios
     }

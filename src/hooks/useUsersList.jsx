@@ -95,12 +95,21 @@ function useUsersList() {
         }
     }
 
+    function buscarUsuarioPorId (user_id){
+        for(let usuario of usuarios){
+            if(Number(usuario.id) === Number(user_id)){
+                return usuario
+            }
+        }
+    }
+
     return {
         eliminarUsuarioPorId, 
         toggleSeleccionUsuarioPorId,
         eliminarSeleccionados,
         eliminarUsuarios,
         crearUsuario,
+        buscarUsuarioPorId,
         cantidad_seleccionados,
         usuarios
     }
