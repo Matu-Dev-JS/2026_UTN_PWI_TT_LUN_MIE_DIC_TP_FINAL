@@ -1,49 +1,30 @@
-import React from 'react'
-import { Link, useParams } from 'react-router'
+import React, { useContext } from 'react'
+import { Link, useNavigate, useParams } from 'react-router'
+import { UserDetailContext } from '../../Context/UserDetailContext'
+import { UsersContext } from '../../Context/UsersContext'
 
-const usuarios_inicial = [
-    {
-        id: 1,
-        nombre: 'Pepe',
-        email: 'pepe@gmail.com',
-        seleccionado: true
-    },
-    {
-        id: 2,
-        nombre: 'Juan',
-        email: 'Juan@gmail.com',
-        seleccionado: true
-    },
-    {
-        id: 3,
-        nombre: 'Pedro',
-        email: 'pedro@gmail.com',
-        seleccionado: false
-    }
-
-]
 
 export default function UserDetailScreen() {
     const parametros = useParams()
-    console.log(parametros)
+    const navigate = useNavigate()
+
     if( !parametros.user_id || isNaN(parametros.user_id)){
         return <div>
             <h2>El id de usuario proporcionado NO es valido</h2>
             <Link to={'/'}>Volver a inicio</Link>
         </div>
     }
-    function findById (user_id){
-        for(const user of usuarios_inicial){
-            if(Number(user.id) === Number(user_id)){
-                return user
-            }
-        }
-        return null
+
+    const {user_selected} = useContext(UserDetailContext)
+
+    const {eliminarUsuarioPorId} = useContext(UsersContext)
+
+    function onDeleteUser (){
+        eliminarUsuarioPorId(user_selected.id)
+        navigate('/')
     }
 
-    const user_found = findById(parametros.user_id)
-
-    if(!user_found){
+    if(!user_selected){
         return <div>
             <h2>Usuario no encontrado</h2>
             <Link to={'/'}>Volver a inicio</Link>
@@ -51,7 +32,8 @@ export default function UserDetailScreen() {
     }
     return (
         <div>
-            <h1>{user_found.nombre}</h1>
+            <h1>{user_selected.nombre}</h1>
+            <button onClick={onDeleteUser}>Eliminar</button>
         </div>
     )
 }
