@@ -2,6 +2,7 @@ import React, { useContext } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { UserDetailContext } from '../../Context/UserDetailContext'
 import { UsersContext } from '../../Context/UsersContext'
+import { GiAce } from "react-icons/gi";
 
 
 export default function UserDetailScreen() {
@@ -32,7 +33,7 @@ export default function UserDetailScreen() {
     }
     return (
         <div>
-            <h1>{user_selected.nombre}</h1>
+            <h1>{user_selected.nombre} <GiAce /></h1>
             <button onClick={onDeleteUser}>Eliminar</button>
         </div>
     )

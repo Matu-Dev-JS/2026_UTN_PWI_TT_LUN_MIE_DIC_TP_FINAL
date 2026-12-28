@@ -5,3 +5,8 @@ export function validateEmail (email){
 export function validateStringMinLength (value, min_lenght){
     return value.length >= min_lenght
 }
+
+export function validatePassword (password){
+    if (typeof password !== 'string') return false
+    return password.length > 8 && /[A-Z]/.test(password) && /\d/.test(password)
+}
