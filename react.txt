@@ -1,1 +1,49 @@
 Temas importantes de React.js
+
+Vite: npm create vite@latest 
+    Para crear proyectos a partir de las plantillas de vite
+
+Import/export (es de JS)
+    Fundamental para poder trabajar con archivos separados (modulos)
+
+Expresiones en JSX
+    Entender como funciona JSX dentro de los archivos
+    EJ: 
+        <div></div>
+        [<div></div>,<div></div>]
+        <div>{user.nombre}</div>
+        {isAuth ? <div>Sesion iniciada</div> : <button>Iniciar sesion</button>}
+
+Componentes
+    Componetizar una app en React
+    Props
+
+Listas
+    Renderizar un array de objetos o de strings en una pagina, una lista de usuarios por ejemplo
+
+Estados
+    Actualizar una interfaz
+    Formularios controlados
+
+Efectos
+    Consumo de APIs, como hacer que una funcion se ejecute 1 vez
+
+Enrutamiento
+    Crear distintas direcciones una pagina
+    EJ: 
+        /home
+        /login
+        /productos
+
+    Crear rutas parametrizables
+    EJ: 
+        /product/:product_id
+            /product/1 => producto 1
+            /product/2 => producto 2
+            /product/pepe => Producto no encontrado.
+
+Contexto
+    Poder compartir estados entre distintos Componentes
+    Contexto global
+    Contexto local
+    Contexto de ruta (Solo afecta a los componentes hijos de cierta ruta)
