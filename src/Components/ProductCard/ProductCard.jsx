@@ -61,7 +61,9 @@ export default function ProductCard(props) {
            {/*  {<span>{is_pinned ? '📌' : ''}</span>  } */}
             {is_pinned && <span>📌</span>}
             {
-                unread_messages > 0 && <span>{unread_messages} Mensajes</span>
+                unread_messages > 0 
+                    ? <span>{unread_messages} Mensajes</span> 
+                    : <span>Sin mensajes</span>
             }
 
 
